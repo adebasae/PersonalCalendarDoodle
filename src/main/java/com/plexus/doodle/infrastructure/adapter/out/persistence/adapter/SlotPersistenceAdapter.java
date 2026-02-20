@@ -45,11 +45,6 @@ public class SlotPersistenceAdapter implements SlotPort {
 	}
 
 	@Override
-	public List<Slot> findByUsuarioId(Long usuarioId) {
-		return this.repository.findByUserId(usuarioId).stream().map(this::toDomain).collect(Collectors.toList());
-	}
-
-	@Override
 	public Page<Slot> findByUsuarioId(Long usuarioId, Pageable pageable) {
 		final Page<SlotEntity> entityPage = this.repository.findByUserId(usuarioId, pageable);
 		final List<Slot> slots = entityPage.getContent().stream().map(this::toDomain).collect(Collectors.toList());
