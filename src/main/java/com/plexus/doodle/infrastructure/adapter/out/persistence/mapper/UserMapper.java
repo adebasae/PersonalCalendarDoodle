@@ -11,6 +11,7 @@ public interface UserMapper {
 	@Mapping(target = "slots", ignore = true)
 	@Mapping(source = "email", target = "emailVO", qualifiedByName = "mapStringToEmailVO")
 	User toDomain(UserEntity entity);
+	@Mapping(target = "slots", ignore = true)
 	@Mapping(source = "emailVO", target = "email", qualifiedByName = "mapEmailVOToString")
 	UserEntity toEntity(User domain);
 	@org.mapstruct.Named("mapEmailVOToString")

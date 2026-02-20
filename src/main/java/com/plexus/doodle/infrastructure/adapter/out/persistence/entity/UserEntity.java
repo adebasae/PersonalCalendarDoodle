@@ -3,6 +3,8 @@ package com.plexus.doodle.infrastructure.adapter.out.persistence.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,5 +27,7 @@ public class UserEntity {
 	private String email;
 	@Column(name = "created_at", nullable = false)
 	private LocalDateTime createdAt;
-
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	@Builder.Default
+	private final List<SlotEntity> slots = new ArrayList<>();
 }
