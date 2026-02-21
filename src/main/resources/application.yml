@@ -28,6 +28,33 @@ spring:
     init:
       mode: always
 
+  # Kafka Configuration
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      schema.registry.url: http://localhost:8081
+    consumer:
+      group-id: calendar-doodle-group
+      auto-offset-reset: earliest
+      enable-auto-commit: true
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        schema.registry.url: http://localhost:8081
+      max-partition-fetch-bytes: 200000000
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      acks: all
+      retries: 3
+      max-request-size: 200000000
+      properties:
+        schema.registry.url: http://localhost:8081
+    queue:
+      out:
+        name: assign-meeting-to-slot
+
 server:
   port: 8080
 
@@ -61,4 +88,3 @@ logging:
     com.plexus.calendar: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
-

@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "AssignMeetingToSlotEventAvro",
+  "namespace": "com.plexus.doodle.avro",
+  "fields": [
+    { "name": "meetingId", "type": "long" },
+    { "name": "slotId", "type": "long" }
+  ]
+}
+

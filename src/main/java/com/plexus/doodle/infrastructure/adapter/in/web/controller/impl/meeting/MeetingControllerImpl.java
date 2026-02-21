@@ -1,10 +1,7 @@
 package com.plexus.doodle.infrastructure.adapter.in.web.controller.impl.meeting;
 
 import com.plexus.doodle.domain.model.Meeting;
-import com.plexus.doodle.domain.ports.in.meeting.CreateMeetingUseCase;
-import com.plexus.doodle.domain.ports.in.meeting.DeleteMeetingUseCase;
-import com.plexus.doodle.domain.ports.in.meeting.GetMeetingUseCase;
-import com.plexus.doodle.domain.ports.in.meeting.UpdateMeetingUseCase;
+import com.plexus.doodle.domain.ports.in.meeting.*;
 import com.plexus.doodle.infrastructure.adapter.in.web.controller.interfaces.meeting.MeetingController;
 import com.plexus.doodle.infrastructure.dto.MeetingDTO;
 import com.plexus.doodle.infrastructure.dto.MeetingDTOMapper;
@@ -22,6 +19,7 @@ public class MeetingControllerImpl implements MeetingController {
 	private final GetMeetingUseCase getMeetingUseCase;
 	private final UpdateMeetingUseCase updateMeetingUseCase;
 	private final DeleteMeetingUseCase deleteMeetingUseCase;
+	private final AssignMeetingToSlotUseCase assignMeetingToSlotUseCase;
 	private final MeetingDTOMapper mapper;
 	@Override
 	public ResponseEntity<MeetingDTO> createMeeting(@Valid MeetingDTO meetingDTO) {
@@ -47,6 +45,7 @@ public class MeetingControllerImpl implements MeetingController {
 	}
 	@Override
 	public ResponseEntity<MeetingDTO> assignMeetingToSlot(Long slotId, Long meetingId) {
-		return null;
+		this.assignMeetingToSlotUseCase.assignMeetingToSlot(slotId, meetingId);
+		return ResponseEntity.status(HttpStatus.ACCEPTED).build();
 	}
 }

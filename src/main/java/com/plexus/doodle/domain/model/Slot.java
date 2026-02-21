@@ -5,8 +5,7 @@ import com.plexus.doodle.domain.model.vo.TimeRange;
 
 import java.time.LocalDateTime;
 
-import static com.plexus.doodle.domain.constants.ErrorMessages.THE_USER_IS_REQUIRED;
-import static com.plexus.doodle.domain.constants.ErrorMessages.VALIDATE_TIME_RANGE;
+import static com.plexus.doodle.domain.constants.ErrorMessages.*;
 
 public class Slot {
 
@@ -93,7 +92,7 @@ public class Slot {
 
 	public void validateFreeSlot() {
 		if (!this.isFree()) {
-			throw new InvalidSlotException(THE_USER_IS_REQUIRED);
+			throw new InvalidSlotException(SLOT_REQUIRED);
 		}
 	}
 
