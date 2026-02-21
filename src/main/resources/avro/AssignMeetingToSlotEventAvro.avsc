@@ -1,10 +1,9 @@
 {
   "type": "record",
   "name": "AssignMeetingToSlotEventAvro",
-  "namespace": "com.plexus.doodle.avro",
+  "namespace": "com.plexus.doodle.infrastructure.adapter.out.kafka.producer.avro",
   "fields": [
     { "name": "meetingId", "type": "long" },
     { "name": "slotId", "type": "long" }
   ]
 }
-
