@@ -45,7 +45,7 @@ public class MeetingControllerImpl implements MeetingController {
 	}
 	@Override
 	public ResponseEntity<MeetingDTO> assignMeetingToSlot(Long slotId, Long meetingId) {
-		this.assignMeetingToSlotUseCase.assignMeetingToSlot(slotId, meetingId);
+		this.assignMeetingToSlotUseCase.assignMeetingToSlot(meetingId, slotId);
 		return ResponseEntity.status(HttpStatus.ACCEPTED).build();
 	}
 }

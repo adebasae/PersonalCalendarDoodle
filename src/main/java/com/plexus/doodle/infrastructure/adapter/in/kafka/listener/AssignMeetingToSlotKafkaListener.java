@@ -22,7 +22,7 @@ public class AssignMeetingToSlotKafkaListener {
 		log.info("Received AssignMeetingToSlotEvent:  meetingId={}, slotId={}", event.getMeetingId(),
 				event.getSlotId());
 		try {
-			this.assignMeetingUseCase.assignMeetingToSlot(event.getSlotId(), event.getMeetingId());
+			this.assignMeetingUseCase.assignMeetingToSlot(event.getMeetingId(), event.getSlotId());
 		} catch (final Exception e) {
 			log.error("Error processing AssignMeetingToSlotEvent: error={}", e.getMessage(), e);
 			throw e;
