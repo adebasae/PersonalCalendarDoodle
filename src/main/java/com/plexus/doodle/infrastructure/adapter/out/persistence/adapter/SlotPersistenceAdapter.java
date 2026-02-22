@@ -52,6 +52,12 @@ public class SlotPersistenceAdapter implements SlotPort {
 	}
 
 	@Override
+	public List<Slot> findByMeetingId(Long meetingId) {
+		final SlotEntity entity = this.repository.findByMeetingId(meetingId);
+		return entity != null ? List.of(this.toDomain(entity)) : List.of();
+	}
+
+	@Override
 	public List<Slot> findByUserIdAndStatusAndTimeRange(Long usuarioId, SlotStatus status, LocalDateTime startTime,
 			LocalDateTime endTime) {
 		return this.repository.findByUserIdAndStatusAndTimeRange(usuarioId, status, startTime, endTime).stream()

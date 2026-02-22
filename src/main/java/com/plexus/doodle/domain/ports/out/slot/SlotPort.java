@@ -13,6 +13,9 @@ public interface SlotPort {
 	Slot save(Slot slot);
 	Optional<Slot> findById(Long id);
 	Page<Slot> findByUsuarioId(Long usuarioId, Pageable pageable);
+
+	List<Slot> findByMeetingId(Long meetingId);
+
 	List<Slot> findByUserIdAndStatusAndTimeRange(Long usuarioId, SlotStatus status, LocalDateTime startTime,
 			LocalDateTime endTime);
 	List<Slot> findOverlappingSlots(Long usuarioId, LocalDateTime startTime, LocalDateTime endTime);

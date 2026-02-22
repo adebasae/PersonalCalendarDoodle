@@ -18,6 +18,7 @@ public interface SlotJpaRepository extends JpaRepository<SlotEntity, Long> {
 	List<SlotEntity> findByUserId(Long userId);
 
 	Page<SlotEntity> findByUserId(Long userId, Pageable pageable);
+	SlotEntity findByMeetingId(Long meetingId);
 
 	@Query("SELECT s FROM SlotEntity s WHERE s.user.id = :userId " + "AND s.status = :status "
 			+ "AND s.startTime >= :startTime " + "AND s.endTime <= :endTime " + "ORDER BY s.startTime")
