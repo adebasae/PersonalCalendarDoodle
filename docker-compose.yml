@@ -30,31 +30,31 @@ services:
       KAFKA_MESSAGE_MAX_BYTES: 200000000
     networks:
       - calendar-network
-
-  calendar:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: calendar-app
-    depends_on:
-      - kafka
-    ports:
-      - "8080:8080"
-    environment:
-      - SPRING_PROFILES_ACTIVE=prod
-      - JAVA_OPTS=-Xmx512m -Xms256m
-      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
-    volumes:
-      - ./data:/app/data
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-    networks:
-      - calendar-network
+#
+#  calendar:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    container_name: calendar-app
+#    depends_on:
+#      - kafka
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=prod
+#      - JAVA_OPTS=-Xmx512m -Xms256m
+#      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+#    volumes:
+#      - ./data:/app/data
+#    restart: unless-stopped
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+#      interval: 30s
+#      timeout: 10s
+#      retries: 3
+#      start_period: 40s
+#    networks:
+#      - calendar-network
 
   schema-registry:
     image: confluentinc/cp-schema-registry:7.5.0
